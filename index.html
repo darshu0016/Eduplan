@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduPlan | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2 class="logo">EduPlan</h2>
+    <nav>
+      <a class="active" href="index.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="classrooms.html">Classrooms</a>
+      <a href="allocations.html">Allocations</a>
+    </nav>
+  </aside>
+
+ <main class="content">
+
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Academic Timetable Overview</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+
+  <select id="filterCourse">
+    <option value="">Select Course</option>
+  </select>
+
+  <select id="filterYear">
+    <option value="">Select Year</option>
+  </select>
+
+  <button onclick="loadTimetable()">View</button>
+  <button onclick="downloadPDF()">Download PDF</button>
+
+</div>
+  <!-- TIMETABLE -->
+  <div id="timetableContainer">
+    
+   <table class="timetable" id="timetable">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>10:00 - 11:00</th>
+        <th>11:00 - 12:00</th>
+        <th>12:00 - 01:00</th>
+        <th class="lunch">01:00 - 01:30</th>
+        <th>01:30 - 02:30</th>
+        <th>02:30 - 03:30</th>
+        <th>03:30 - 04:30</th>
+      </tr>
+    </thead>
+    <tbody id="timetableBody">
+    </tbody>
+  </table>
+
+  </div>
+
+</main> 
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

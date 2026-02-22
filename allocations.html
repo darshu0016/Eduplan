@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduPlan | Allocations</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2 class="logo">EduPlan</h2>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="classrooms.html">Classrooms</a>
+      <a class="active" href="allocations.html">Allocations</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <div class="page-header">
+      <h1>Allocations</h1>
+
+      <div class="form">
+        <select id="subject_id" required></select>
+        
+        <select id="day" onchange="loadAvailableRooms()">
+          <option value="">Select Day</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+        </select>
+
+       <select id="start_time" onchange="loadAvailableRooms()">
+  <option value="">Start Time</option>
+  <option value="10:00">10:00</option>
+  <option value="11:00">11:00</option>
+  <option value="12:00">12:00</option>
+  <option value="13:30">01:30</option>
+  <option value="14:30">02:30</option>
+  <option value="15:30">03:30</option>
+</select>
+
+<select id="end_time" onchange="loadAvailableRooms()">
+  <option value="">End Time</option>
+  <option value="11:00">11:00</option>
+  <option value="12:00">12:00</option>
+  <option value="13:00">01:00</option>
+  <option value="14:30">02:30</option>
+  <option value="15:30">03:30</option>
+  <option value="16:30">04:30</option>
+</select>
+  <select id="classroom_id" required></select>
+        
+        <button onclick="saveAllocation()">Allocate</button>
+      </div>
+    </div>
+
+    <div class="card-grid" id="allocationsGrid"></div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+</body>
+</html>

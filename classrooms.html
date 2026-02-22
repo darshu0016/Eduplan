@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduPlan | Classrooms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2 class="logo">EduPlan</h2>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="subjects.html">Subjects</a>
+      <a class="active" href="classrooms.html">Classrooms</a>
+      <a href="allocations.html">Allocations</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <div class="page-header">
+      <h1>Classrooms</h1>
+
+      <input 
+        type="text" 
+        id="classroomSearch" 
+        placeholder="Search classrooms..."
+        class="search-input"
+        onkeyup="filterClassrooms()"
+      />
+
+      <div class="form">
+        <input type="text" id="room_name" placeholder="Room Name (e.g. Room 101)" required>
+        <input type="number" id="capacity" placeholder="Capacity" min="1">
+        <button onclick="saveClassroom()">Add Classroom</button>
+      </div>
+
+    </div>
+
+    <div class="card-grid" id="classroomsGrid"></div>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

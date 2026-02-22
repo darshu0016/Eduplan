@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduPlan | Subjects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">EduPlan</h2>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a class="active" href="subjects.html">Subjects</a>
+      <a href="classrooms.html">Classrooms</a>
+      <a href="allocations.html">Allocations</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <div class="page-header">
+      <h1>Subjects</h1>
+      <input 
+  type="text" 
+  id="subjectSearch" 
+  placeholder="Search subjects..."
+  class="search-input"
+  onkeyup="filterSubjects()"
+/>
+
+      <!-- SUBJECT FORM -->
+      <form class="form" onsubmit="event.preventDefault(); saveSubject();">
+
+        <input type="text" id="name" placeholder="Subject Name" required>
+
+        <!-- Course Dropdown -->
+        <select id="course_id" required>
+          <option value="">Select Course</option>
+        </select>
+
+        <!-- Year Dropdown -->
+        <select id="year_id" required>
+          <option value="">Select Year</option>
+        </select>
+
+        <input type="text" id="teacher" placeholder="Teacher Name" required>
+
+        <button type="submit">Save Subject</button>
+
+      </form>
+    </div>
+
+    <!-- SUBJECTS FROM DATABASE -->
+    <div class="card-grid" id="subjectsGrid"></div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
