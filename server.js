@@ -17,13 +17,7 @@ app.use(express.static(__dirname));
 /* =========================
    DATABASE CONNECTION
 ========================= */
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "9964888718",
-  database: "eduplan",
-});
-
+const db = mysql.createConnection(process.env.DATABASE_URL);
 db.connect((err) => {
   if (err) {
     console.error("DB Connection Failed:", err);
@@ -456,5 +450,6 @@ app.put("/api/subjects/:id", (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`Backend running on port ${PORT}`);
+  console.log("Server running on port " + PORT);
 });
+
