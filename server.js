@@ -13,8 +13,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve frontend
-app.use(express.static(path.join(__dirname, "../frontend")));
-
+app.use(express.static(__dirname));
 /* =========================
    DATABASE CONNECTION
 ========================= */
@@ -39,7 +38,7 @@ db.connect((err) => {
 
 // Homepage
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/index.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 /* =========================
@@ -454,6 +453,8 @@ app.put("/api/subjects/:id", (req, res) => {
    START SERVER
 ========================= */
 
-app.listen(3000, () => {
-  console.log("Backend running on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
 });
